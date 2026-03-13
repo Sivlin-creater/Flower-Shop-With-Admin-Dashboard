@@ -1,0 +1,1419 @@
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap');
+
+/* Import free Font Awesome icons via CDN */
+@import url('all.min.css');
+
+:root{
+   /* Brand Colors */
+   --primary-color:#4CAF50;
+   --primary-dark:#3F9142;
+   --secondary-color:#A8D5BA;
+   --accent-color:#F3E9DC;
+
+   /* Status Colors */
+   --danger-color:#c0392b;
+   --warning-color:#f39c12;
+
+   /* Text */
+   --text-color:#2E4633;
+   --text-light:#6B7D73;
+
+   /* Background */
+   --background-color:#FFFDF7;
+   --surface-color:#ffffff;
+   --light-bg:#f5f5f5;
+
+   /* Borders */
+   --border-color:#e5e5e5;
+   --border:.2rem solid var(--border-color);
+
+   /* Utility */
+   --white:#ffffff;
+   --black:#333333;
+
+   --box-shadow:0 .5rem 1rem rgba(0,0,0,.1);
+}
+
+*{
+   font-family: 'Merriweather', sans-serif;
+   margin:0; padding:0;
+   box-sizing: border-box;
+   outline: none; border:none;
+   text-decoration: none;
+   transition:all .2s linear;
+}
+
+*::selection{
+   background-color: var(--primary-color);
+   color:var(--accent-color);
+}
+
+*::-webkit-scrollbar{
+   height: .5rem;
+   width: 1rem;
+}
+
+*::-webkit-scrollbar-track{
+   background-color: transparent;
+}
+
+*::-webkit-scrollbar-thumb{
+   background-color: var(--primary-color);
+}
+
+html{
+   font-size: 62.5%;
+   overflow-x: hidden;
+   scroll-behavior: smooth;
+   scroll-padding-top: 6.5rem;
+}
+
+body{
+   background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+}
+
+section{
+   padding:3rem 2rem;
+}
+
+.message{ 
+   position: fixed;
+   top: 2rem;
+   left: 50%;
+   transform: translateX(-50%);
+   max-width: 40rem;
+   background-color: var(--accent-color);
+   color: var(--danger-color);
+   border: 1px solid var(--danger-color);
+   font-size: 1rem;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 1.5rem 2rem;
+   border-radius: 0.5rem;
+   gap: 1.5rem;
+   box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+   z-index: 10000;
+}
+
+.message {
+   transition: opacity 0.5s ease;
+}
+
+.message.success {
+   background-color: #d4edda;
+   color: var(--primary-dark);
+   border-color: #c3e6cb;
+}
+
+.message span{
+   color:var(--text-color);
+   font-size: 1.4rem;
+}
+
+.message i{
+   font-size: 1.5rem;
+   color:var(--red);
+   cursor: pointer;
+}
+
+.message i:hover{
+   transform: rotate(90deg);
+}
+
+.disabled{
+   pointer-events:none;
+   opacity: .5;
+   user-select: none;
+}
+
+.btn,
+.delete-btn,
+.option-btn{
+   display: inline-block;
+   border-radius: 15px;
+   margin-top: 1rem;
+   font-size: 1.8rem;
+   color:var(--white);
+   cursor: pointer;
+   padding:1rem 3rem;
+   text-transform: capitalize;
+}
+
+.btn {
+   background-color: var(--primary-color);
+   box-shadow: var(--box-shadow);
+   border: none;
+}
+
+.delete-btn{
+   background-color: var(--red);
+}
+
+.option-btn{
+   background-color: var(--orange);
+}
+
+.btn:hover,
+.delete-btn:hover,
+.option-btn:hover{
+   background-color: var(--primary-dark);
+}
+
+.empty{
+   padding:1.5rem;
+   font-size: 2rem;
+   color:var(--red);
+   border:var(--border);
+   box-shadow: var(--box-shadow);
+   text-align: center;
+   background-color: var(--white);
+   border-radius: .5rem;
+   text-transform: capitalize;
+}
+
+.heading{
+   display: flex;
+   flex-flow: column;
+   align-items: center;
+   justify-content: center;
+   gap: 1rem;
+   /* background-color: var(--primary-color); */
+   text-align: center;
+   /* min-height: 25vh; */
+}
+
+.heading h3{
+   font-size: 4rem;
+   color:var(--white);
+   text-transform: uppercase;
+}
+
+.heading p{
+   font-size: 2.5rem;
+   color:var(--light-white);
+}
+
+.heading p a{
+   color:var(--primary-color);
+}
+
+.heading p a:hover{
+   text-decoration: underline;
+}
+
+.title{
+   text-align: center;
+   margin-bottom: 2rem;
+   color:var(--black);
+   text-transform: uppercase;
+   font-size: 4rem;
+}
+
+@keyframes fadeIn{
+   0%{
+      transform: translateY(1rem);
+   }
+   from { opacity: 0; transform: translateY(1rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================== HEADER =================== */
+
+.header{
+   position: sticky;
+   top:0; left:0; right:0;
+   background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+   z-index: 1000;
+   box-shadow: var(--box-shadow);
+}
+
+.header .flex{
+   margin: 0 auto;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 1.5rem 2rem;
+   max-width: 1200px;
+   position: relative;
+}
+
+.header .flex .logo{
+   font-size: 2rem;
+   color: var(--primary-color);
+}
+
+.header .flex .navbar ul{
+   list-style: none;
+   background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+}
+
+.header .flex .navbar ul li{
+   float: left;
+   position: relative;
+}
+
+.header ul li a{
+   font-size: 1.7rem;
+   padding: 1rem 1.5rem;
+   display: block;
+   color: var(--primary-color);
+   text-transform: capitalize;
+}
+
+.header .flex .navbar ul li a:hover{
+   background-color: var(--secondary-color);
+   color:var(--primary-color);
+}
+
+.header .flex .navbar ul li ul{
+   position: absolute;
+   left:0;
+   width: 15rem;
+   animation: fadeIn .2s linear;
+   display: none;
+}
+
+.header .flex .navbar ul li ul li{
+   width: 100%;
+}
+
+.header .flex .navbar ul li:hover ul{
+   display: inline-block;
+}
+
+
+/* ===== ICONS ====== */
+.header .flex .icons {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.header .flex .icons > *{
+   font-size: 2rem;
+   margin-left: 1rem;
+   color:var(--text-color);
+   cursor: pointer;
+}
+
+.header .flex .icons > *:hover{
+   color:var(--primary-dark);
+}
+
+.header .flex .icons span{
+   font-size: 2rem;
+}
+
+
+/* ======== user icon ============== */
+
+.header .flex .icons .user-icon-container {
+   position: relative;
+   display: inline-block;
+}
+
+#user-btn {
+   font-size: 1.8rem;
+   color: var(--text-color);
+   cursor: pointer;
+}
+
+.header .flex .account-box {
+    position: absolute;
+    top: calc(100% + 1rem);  /* Positions right below the user icon */
+    right: 0;  
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    text-align: left;
+    box-shadow: var(--box-shadow);
+    padding: 2rem;
+    border-radius: 0.8rem;
+    width: 28rem;
+    display: none;
+    animation: fadeIn 0.2s ease;
+    z-index: 1000;
+}
+
+.header .flex .icons .user-icon-container:hover .account-box,
+.header .flex .account-box:hover {
+    display: block;
+}
+
+/* Arrow pointer for account box */
+.header .flex .account-box::before {
+    content: '';
+    position: absolute;
+    top: -1rem;
+    right: 1rem;
+    border-left: 1rem solid transparent;
+    border-right: 1rem solid transparent;
+    border-bottom: 1rem solid var(--white);
+}
+
+.header .flex .account-box p {
+    padding-bottom: 1rem;
+    font-size: 1.6rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.header .flex .account-box p:first-child {
+    padding-top: 0;
+}
+
+.header .flex .account-box p span {
+    color: var(--primary-color);
+    font-weight: bold;
+    background: none;
+    position: static;
+    padding: 0;
+    font-size: 1.6rem;
+}
+
+.header .flex .account-box .delete-btn {
+    margin-top: 1rem;
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--danger-color);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-size: 1.4rem;
+    transition: all 0.3s ease;
+}
+
+.header .flex .account-box .option-btn {
+   display: block;
+    width: 100%;
+    text-align: center;
+    padding: 1.2rem;
+    margin: 1rem 0 0;
+    border-radius: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.header .flex .account-box .option-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+}
+
+.header .flex .account-box .option-btn:last-of-type {
+    background: var(--secondary-color);
+    color: var(--text-color);
+}
+
+.header .flex .account-box .option-btn:last-of-type:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(168, 213, 186, 0.4);
+}
+
+.header .flex .account-box .delete-btn:hover {
+    background: var(--primary-dark);
+}
+
+#menu-btn{
+   display: none;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-1rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================== Dashboard ================= */
+
+.dashboard .box-container{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+   gap: 2rem;
+   max-width: 1200px;
+   margin: 2rem auto 1rem;
+}
+
+.dashboard .box-container .box{
+   border:var(--border);
+   /* background: linear-gradient(135deg, var(--accent-color), var(--secondary-color)); */
+   background: var(--accent-color);
+   box-shadow: var(--box-shadow);
+   padding: 3rem;
+   border-radius: 1rem;
+   transition: transform 0.2s ease, box-shaw .2s ease;
+   position: relative;
+}
+
+.dashboard .box-container .box:hover {
+   transform: translateY(-6px);
+   box-shadow: 0 1rem 2rem rgba(0,0,0,.15);
+}
+
+.dashboard .box-container .box .box-flex {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 1rem;
+   margin-bottom: 3rem;
+}
+
+.dashboard .box-container .box i {
+   color: var(--text-color);
+   font-size: 4rem;
+}
+
+.dashboard .box-container .box h3{
+   font-size: 4rem;
+   font-weight: 700;
+   color:var(--text-color);
+}
+
+.dashboard .box-container .box p{
+   font-size: 1.8rem;
+   color: var(--text-color);
+   border-top: 1px solid rgba(0,0,0,0.08);
+   padding-top: 1rem;
+}
+
+/* =============== Quick Actions============== */
+
+.quick-actions {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(18rem,1fr));
+   gap: 1.5rem;
+   max-width: 1200px;
+   margin: 0 auto 2rem;
+}
+
+.quick-actions a {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: .8rem;
+   padding: 1.6rem;
+   border-radius: .8rem;
+   background: var(--primary-color);
+   color: var(--white);
+   font-size: 1.7rem;
+   font-weight: 500;
+   box-shadow: var(--box-shadow);
+   transition: all .25s ease;
+}
+
+.quick-actions a:hover {
+    background: var(--primary-dark);
+    transform: translateY(-4px);
+}
+
+.quick-actions a i{
+   font-size: 1.8rem;
+}
+
+/* ================== Recent Orders Table ================= */
+
+.recent-orders {
+    max-width: 1200px;
+    margin: 2rem auto;
+    background: var(--white);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    box-shadow: var(--box-shadow);
+}
+
+.recent-orders h3 {
+    margin-bottom: 1.8rem;
+    font-size: 2.5rem;
+    color: var(--text-color);
+}
+
+.recent-orders table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1.5rem;
+}
+
+.recent-orders table th,
+.recent-orders table td {
+    padding: 1.2rem 1rem;
+    border-bottom: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.recent-orders table th {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    letter-spacing: 0.05rem;
+    text-transform: uppercase;
+}
+
+.recent-orders table tr:nth-child(even){
+   background: #fafafa;
+}
+
+.recent-orders table tr:hover{
+   background: var(--light-bg);
+}
+
+/* Payment status colors */
+
+.status-pending{
+   color: var(--warning-color);
+   font-weight: 600;
+}
+
+.status-completed{
+   color: var(--primary-color);
+   font-weight: 600;
+}
+
+/* ================== Charts ================= */
+.chart-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    background-color: var(--white);
+    padding: 2.5rem;
+    border-radius: 1rem;
+    box-shadow: var(--box-shadow);
+}
+
+.chart-container h3 {
+    margin-bottom: 1.8rem;
+    color: var(--text-color);
+    font-size: 2.5rem;
+}
+
+.chart-container canvas {
+   max-height: 420px;
+}
+
+.option-btn { 
+   background-color: var(--secondary-color); 
+   color: var(--text-color);
+   padding: .8rem 2rem;
+   border-radius: .5rem;
+   font-size: 1.5rem;
+   transition: .2s;
+}
+
+.option-btn:hover { 
+   background-color: var(--primary-dark); 
+   color: var(--white); 
+}
+
+
+
+
+/* ============= Product Page ============= */
+
+.products-layout{
+   max-width: 1200px;
+   display:grid;
+   grid-template-columns:450px 1fr;
+   gap:2rem;
+   padding:2rem;
+   max-width:1400px;
+   margin:auto;
+}
+
+.add-products{
+   padding: 0;
+}
+
+.add-products form{
+   padding:2.5rem;
+   background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+   border:var(--border);
+   border-radius:1rem;
+   box-shadow:var(--box-shadow);
+}
+
+.add-products form h3{
+   font-size:2.2rem;
+   text-transform:uppercase;
+   color:var(--text-color);
+   margin-bottom:2rem;
+   text-align:center;
+}
+
+/* FORM GRID */
+
+.add-products .form-grid{
+   display: grid;
+   grid-template-columns:repeat(2,1fr);
+   gap: 1.2rem;
+}
+
+/* INPUT */
+
+.add-products form .box{
+   width:100%;
+   padding:1.2rem;
+   font-size:1.4rem;
+   border-radius: 1rem;
+   border:var(--border);
+   background:var(--light-bg);
+}
+
+/* TEXTAREA FULL WIDTH */
+
+.add-products form textarea{
+   grid-column:1 / -1;
+   height:12rem;
+   resize:none;
+}
+
+/* BUTTON */
+
+.add-products .btn{
+   margin-top:1.5rem;
+   width:100%;
+   font-size:1.6rem;
+}
+
+/* ================= PRODUCT GRID ================= */
+
+.show-products{
+   padding: 0;
+}
+
+.show-products .box-container{
+   display:grid;
+   grid-template-columns:repeat(auto-fit,minmax(24rem,1fr));
+   gap:2rem;
+}
+
+/* ================= PRODUCT CARD ================= */
+
+.show-products .box{
+   background: var(--white);
+   border-radius: 1rem;
+   border: var(--border);
+   padding: 1.5rem;
+   text-align: center;
+   position: relative;
+   box-shadow: var(--box-shadow);
+   transition: .25s;
+   display: flex;
+   flex-direction: column;
+}
+
+.show-products .box:hover{
+   transform:translateY(-6px);
+   box-shadow:0 1rem 2rem rgba(0,0,0,.15);
+}
+
+/* PRODUCT IMAGE */
+
+.show-products .box .image{
+   width:100%;
+   height:20rem;
+   object-fit:cover;
+   border-radius:.5rem;
+   margin-bottom:1rem;
+}
+
+/* PRICE BADGE */
+
+.show-products .box .price{
+   position:absolute;
+   top:1rem;
+   left:1rem;
+   background:var(--primary-color);
+   color:var(--white);
+   padding:.5rem 1rem;
+   font-size:1.3rem;
+   border-radius:.4rem;
+}
+
+/* PRODUCT NAME */
+
+.show-products .box .name{
+   font-size:1.8rem;
+   font-weight:600;
+   margin:.5rem 0;
+   color:var(--text-color);
+}
+
+/* PRODUCT DETAILS */
+
+.show-products .box .details{
+   font-size:1.4rem;
+   color:var(--text-light);
+   line-height:1.5;
+}
+
+.product-actions{
+   margin-top:auto;
+   display:flex;
+   justify-content:center;
+   gap:.8rem;
+}
+
+.product-actions .option-btn {
+   background: var(--primary-color);
+   border-radius: 1rem;
+   font-size: 1.8rem;
+   color: var(--white);
+}
+
+.product-actions .delete-btn {
+   background: var(--danger-color);
+   border-radius: 1rem;
+   font-size: 1.8rem;
+}
+
+/* ================= EMPTY ================= */
+
+.empty{
+   text-align:center;
+   font-size:1.8rem;
+   color:var(--text-light);
+   padding:2rem;
+}
+
+/* ============== Update Product ============== */
+.update-form{
+   margin-top:2rem;
+   padding:2rem;
+   background:var(--white);
+   border:var(--border);
+   border-radius:1rem;
+   box-shadow:var(--box-shadow);
+}
+
+.update-form .image{
+   width:100%;
+   height:180px;
+   margin-bottom: 1.2rem;
+   object-fit:cover;
+   border-radius:.5rem;
+}
+
+.update-form input {
+   margin-bottom: 1.2rem;
+}
+
+.update-form input .btn {
+   margin-top: 0;
+}
+
+.update-form .box{
+   width:100%;
+   padding:1.2rem;
+   font-size:1.4rem;
+   border-radius: 1rem;
+   border:var(--border);
+   background:var(--light-bg);
+}
+
+
+
+
+/* =============== Order Page ================ */
+/* Container for orders */
+.placed-orders {
+    padding: 2rem;
+    max-width: 1200px;
+    min-height: 80vh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.placed-orders .box-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    width: 100%;
+    justify-items: center;
+}
+
+/* Individual order card */
+.placed-orders .box {
+    background: linear-gradient(135deg, var(--accent-color), var(--secondary-color)); 
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 100%;
+    max-width: 450px;
+}
+
+.placed-orders .box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+}
+
+/* Order info text */
+.placed-orders .box p {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+.placed-orders .box p span {
+    font-weight: 600;
+    color: #4CAF50; /* primary color accent */
+}
+
+/* Forms inside the card */
+.placed-orders .box form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Select dropdown styling */
+.placed-orders .box form select {
+    padding: 0.8rem 1rem;
+    font-size: 1.4rem;
+    border-radius: 0.7rem;
+    border: 1px solid #ccc;
+    background: #f7f7f7;
+    min-width: 140px;
+    transition: all 0.3s ease;
+}
+
+.placed-orders .box form select:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+/* Buttons styling */
+.placed-orders .box form .option-btn,
+.placed-orders .box form .delete-btn {
+    padding: 0.8rem 1.4rem;
+    font-size: 1.4rem;
+    border-radius: 0.7rem;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Update button */
+.placed-orders .box form .option-btn {
+    background: #4CAF50;
+    color: #fff;
+}
+
+.placed-orders .box form .option-btn:hover {
+    background: #388E3C;
+}
+
+/* Delete button */
+.placed-orders .box form .delete-btn {
+    background: #E53935;
+    color: #fff;
+}
+
+.placed-orders .box form .delete-btn:hover {
+    background: #B71C1C;
+}
+
+/* Empty message */
+.placed-orders .empty {
+    text-align: center;
+    font-size: 1.6rem;
+    color: #555;
+    grid-column: 1 / -1;
+    padding: 2rem 0;
+}
+
+
+
+/* ============== Contact Page ============ */
+
+.messages {
+    padding: 3rem 2rem;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Grid layout for message boxes */
+.messages .box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Individual message box */
+.messages .box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid #ff6b81;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Hover effect for message box */
+.messages .box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+/* Paragraph text in box */
+.messages .box p {
+    font-size: 14px;
+    color: #555;
+    margin: 6px 0;
+}
+
+/* Highlighted value in message */
+.messages .box span {
+    color: #222;
+    font-weight: 500;
+}
+
+/* Delete button */
+.messages .delete-btn {
+    margin-top: 12px;
+    display: inline-block;
+    background: #ff4d4d;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.messages .delete-btn:hover {
+    background: #e63946;
+}
+
+/* Reply form */
+.messages .reply-form {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Reply textarea */
+.messages .reply-form textarea {
+    width: 100%;
+    min-height: 80px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    resize: vertical;
+    font-size: 14px;
+    color: #222;
+    transition: border-color 0.2s ease;
+}
+
+.messages .reply-form textarea:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+/* Reply button */
+.messages .reply-btn {
+    align-self: flex-end;
+    background: var(--primary-color);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.messages .reply-btn:hover {
+    background: #005f73; /* Slightly darker accent on hover */
+}
+
+/* Empty state message */
+.empty {
+    text-align: center;
+    font-size: 18px;
+    color: #888;
+    padding: 40px 0;
+}
+
+
+
+
+/* ==================== Users Page Grid */
+
+.users .box-container{
+   display: grid;
+   grid-template-columns: repeat(auto-fit, 35rem);
+   gap:1.5rem;
+   align-items: flex-start;
+   max-width: 1200px;
+   margin: 0 auto;
+   justify-content: center;
+}
+
+.users .box-container .box{
+   padding:2rem;
+   border:var(--border);
+   background-color: var(--white);
+   box-shadow: var(--box-shadow);
+   border-radius: .5rem;
+   text-align: center;
+}
+
+.users .box-container .box p{
+   font-size: 2rem;
+   color:var(--light-color);
+   margin-bottom: 1rem;
+   line-height: 1.5;
+}
+
+.users {
+    padding: 3rem 2rem;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.users .box {
+   background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+}
+
+/* Grid layout for user boxes */
+/* ======= User Card Header ======= */
+.users .box .user-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+
+.users .box .user-header h4 {
+    font-size: 2rem;
+    color: var(--text-color);
+    font-weight: 700;
+}
+
+.users .box .user-header .user-type {
+    padding: 0.3rem 0.8rem;
+    border-radius: 12px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--text-color);
+}
+
+/* Admin and User Colors */
+.users .box .user-header .admin {
+    background-color: var(--orange);
+}
+
+.users .box .user-header .user {
+    background-color: var(--primary-color);
+}
+
+/* ======= User Info Rows ======= */
+.users .box .user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.users .box .user-info .info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.6rem;
+    color: var(--text-light);
+}
+
+.users .box .user-info .info-row strong {
+    color: var(--text-color);
+}
+
+/* Container for actions */
+.users .box .user-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+/* Update button */
+.users .box .option-btn {
+    flex: 1;
+    text-align: center;
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 0.8rem 0;
+    font-size: 1.4rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.users .box .option-btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* Delete button (adjust width to flex: 1) */
+.users .box .delete-btn {
+    flex: 1;
+    text-align: center;
+    background-color: var(--danger-color);
+    color: #fff;
+    padding: 0.8rem 0;
+    font-size: 1.4rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.users .box .delete-btn:hover {
+    background-color: #e63946;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* ============ Update Users ============ */
+/* ================= MODAL ================= */
+#update-modal {
+    display: none; 
+    position: fixed; 
+    z-index: 10000; 
+    left: 0; top: 0;
+    width: 100%; 
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+/* Modal content box */
+#update-modal .modal-content {
+    background: var(--white);
+    padding: 3rem 2.5rem;
+    border-radius: 1.5rem;
+    width: 500px;
+    max-width: 95%;
+    min-height: 350px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+    background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+}
+
+/* Modal hover effect */
+#update-modal .modal-content:hover {
+    transform: scale(1.01);
+}
+
+#update-modal .modal-content h3 {
+   font-size: 2.5rem;
+   color: var(--text-color);
+}
+
+/* Close button */
+#update-modal .close-btn {
+    position: absolute;
+    top: 1rem; 
+    right: 1.5rem;
+    font-size: 4rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--danger-color);
+    transition: transform 0.3s, color 0.3s;
+}
+
+#update-modal .close-btn:hover {
+    transform: rotate(90deg);
+    color: var(--primary-color);
+}
+
+/* Form layout */
+#update-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem; /* space between fields */
+}
+
+/* Labels */
+#update-modal label {
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: var(--text-color);
+}
+
+/* Inputs & select */
+#update-modal input,
+#update-modal select {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    font-size: 1.4rem;
+    border: var(--border);
+    border-radius: 0.8rem;
+    background: var(--light-bg);
+    transition: border 0.2s, box-shadow 0.2s;
+}
+
+#update-modal input:focus,
+#update-modal select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 12px rgba(0,0,0,0.12);
+    outline: none;
+}
+
+/* Update button */
+#update-modal .option-btn {
+    width: 100%;
+    padding: 1.2rem;
+    font-size: 1.5rem;
+    border-radius: 0.8rem;
+    background: var(--primary-color);
+    color: var(--white);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+#update-modal .option-btn:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+
+
+
+
+
+/* media queries  */
+
+@media (max-width: 1024px) {
+    .placed-orders .box-container {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+    }
+}
+
+@media (max-width:991px){
+
+   html{
+      font-size: 55%;
+   }
+
+   .products-layout{
+      grid-template-columns:1fr;
+   }
+
+}
+
+@media (max-width:768px){
+
+   #menu-btn{
+      display: inline-block;
+   }
+
+   .header .flex .navbar{
+      position: absolute;
+      top:99%; left:0; right:0;
+      background-color: var(--white);
+      border-top: var(--border);
+      border-bottom: var(--border);
+      clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+   }
+
+   .header .flex .navbar.active{
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+   }
+
+   .header .flex .navbar a{
+      margin:2rem;
+      display: block;
+   }
+
+   .dashboard .box-container{
+      grid-template-columns: 1fr;
+   }
+
+   .quick-actions{
+      grid-template-columns: 1fr 1fr;
+   }
+
+   .add-products .form-grid{
+      grid-template-columns:1fr;
+   }
+
+   .messages .box-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .messages .box {
+        padding: 1rem;
+    }
+
+    .messages .reply-btn,
+    .messages .delete-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .users .box-container {
+        grid-template-columns: 1fr;
+    }
+
+    .users .box {
+        padding: 1.5rem;
+    }
+
+    .users .delete-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .placed-orders .box-container {
+        grid-template-columns: 1fr; /* 1 column for mobile */
+    }
+
+}
+
+@media (max-width:450px){
+
+   html{
+      font-size: 50%;
+   }
+
+   .title{
+      font-size: 3.5rem;
+   }
+
+   .quick-actions{
+      grid-template-columns: 1fr;
+   }
+
+}
